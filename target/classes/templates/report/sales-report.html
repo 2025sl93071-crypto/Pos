@@ -39,18 +39,18 @@
         <div class="content">
             <div class="page-header"><h2>Sales Report</h2><p>View sales by date range</p></div>
 
-            <form th:action="@{/reports/sales}" method="get" class="filter-bar">
+            <form id="filterForm" th:action="@{/reports/sales}" method="get" class="filter-bar">
                 <div class="form-group">
                     <label>From Date</label>
-                    <input type="date" name="from" th:value="${from}" required>
+                    <input type="date" name="from" id="fromDate" th:value="${from}" required>
                 </div>
                 <div class="form-group">
                     <label>To Date</label>
-                    <input type="date" name="to" th:value="${to}">
+                    <input type="date" name="to" id="toDate" th:value="${to}">
                 </div>
                 <div th:if="${isAdmin}" class="form-group">
                     <label>Filter by User</label>
-                    <select name="user">
+                    <select name="user" id="userSelect">
                         <option value="">All Users</option>
                         <option th:each="u : ${users}"
                                 th:value="${u.username}"
@@ -62,7 +62,24 @@
                     <label>&nbsp;</label>
                     <button type="submit" class="btn btn-primary">Search</button>
                 </div>
+                <div th:if="${bills != null}" class="form-group">
+                    <label>&nbsp;</label>
+                    <button type="button" class="btn btn-success" onclick="downloadPdf()">&#8595; Download PDF</button>
+                </div>
             </form>
+
+            <script>
+            function downloadPdf() {
+                const from = document.getElementById('fromDate').value;
+                const to   = document.getElementById('toDate') ? document.getElementById('toDate').value : '';
+                const userEl = document.getElementById('userSelect');
+                const user = userEl ? userEl.value : '';
+                let url = '/reports/sales/download?from=' + encodeURIComponent(from);
+                if (to)   url += '&to='   + encodeURIComponent(to);
+                if (user) url += '&user=' + encodeURIComponent(user);
+                window.location.href = url;
+            }
+            </script>
 
             <div th:if="${bills != null}">
                 <p th:if="${#lists.isEmpty(bills)}" style="color:var(--text-muted);text-align:center;padding:40px">
