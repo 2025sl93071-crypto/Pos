@@ -2,7 +2,6 @@ package com.pos.controller;
 
 import com.pos.dto.BillRequest;
 import com.pos.entity.BillHeader;
-import com.pos.repository.ProductRepository;
 import com.pos.service.BillingService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -15,16 +14,13 @@ import org.springframework.web.bind.annotation.*;
 public class BillingController {
 
     private final BillingService billingService;
-    private final ProductRepository productRepo;
 
-    public BillingController(BillingService billingService, ProductRepository productRepo) {
+    public BillingController(BillingService billingService) {
         this.billingService = billingService;
-        this.productRepo = productRepo;
     }
 
     @GetMapping
-    public String billingPage(Model model) {
-        model.addAttribute("products", productRepo.findByActiveTrue());
+    public String billingPage() {
         return "billing/billing";
     }
 

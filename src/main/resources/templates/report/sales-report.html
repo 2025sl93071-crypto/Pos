@@ -69,6 +69,21 @@
             </form>
 
             <script>
+            document.getElementById('fromDate').addEventListener('change', function () {
+                const toDate = document.getElementById('toDate');
+                toDate.min = this.value;
+                if (toDate.value && toDate.value < this.value) {
+                    toDate.value = this.value;
+                }
+            });
+
+            // Set min on page load if from date already has a value (e.g. after form submit)
+            (function () {
+                const fromDate = document.getElementById('fromDate');
+                const toDate = document.getElementById('toDate');
+                if (fromDate.value) toDate.min = fromDate.value;
+            })();
+
             function downloadPdf() {
                 const from = document.getElementById('fromDate').value;
                 const to   = document.getElementById('toDate') ? document.getElementById('toDate').value : '';
